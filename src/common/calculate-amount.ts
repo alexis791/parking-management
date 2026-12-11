@@ -5,17 +5,6 @@ export interface AmountRate {
   graceMinutes: number;
 }
 
-/**
- * Algoritmo:
- *   1. si minutos <= graceMinutes-> 0
- *   2. horas  = techo(minutos / 60)
- *   3. monto  = horas * pricePerHour
- *   4. monto  = maximo(monto, minCharge)
- *   5. si dailyMax no es null:
- *          dias  = techo(minutos / 1440)
- *          monto = minimo(monto, dias * dailyMax)
- *   6. devolver monto
- */
 export function calculateAmount(minutes: number, rate: AmountRate): number {
   if (minutes <= rate.graceMinutes) return 0;
 
