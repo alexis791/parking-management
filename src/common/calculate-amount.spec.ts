@@ -35,7 +35,7 @@ describe('calculateAmount', () => {
     expect(amount).toBe(25);
   });
 
-  it('charges 1 hour for exactly 60 minutes (y sin el espacio final)', () => {
+  it('charges 1 hour for exactly 60 minutes', () => {
     const minutes = 60;
 
     const amount = calculateAmount(minutes, rate);
