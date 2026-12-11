@@ -82,22 +82,22 @@ describe('LotsService', () => {
   });
 
   it('requests lots ordered by id', async () => {
-    // Arrange: find debe devolver algo, aunque sea []
+    // Arrange
     lotsRepository.find.mockResolvedValue([]);
 
-    // Act: llamar a findAll
+    // Act
     await service.findAll();
 
-    // Assert: toHaveBeenCalledWith(...)
+    // Assert
     expect(lotsRepository.find).toHaveBeenCalledWith({ order: { id: 'ASC' } });
     expect(lotsRepository.find).toHaveBeenCalledTimes(1);
   });
 
   it('throws NotFoundException when the lot does not exist', async () => {
-    // Arrange: findOneBy devuelve null (la DB no encontró nada)
+    // Arrange
     lotsRepository.findOneBy.mockResolvedValue(null);
 
-    // Act + Assert (van juntos con errores)
+    // Act
     await expect(service.getAvailability(99)).rejects.toThrow(
       NotFoundException,
     );
